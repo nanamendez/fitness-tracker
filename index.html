@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitTrack</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">💪 FitTrack</div>
+    <nav>
+      <button class="nav-btn active" data-tab="log">Log Workout</button>
+      <button class="nav-btn" data-tab="history">History</button>
+      <button class="nav-btn" data-tab="progress">Progress</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Log Workout Tab -->
+    <section id="tab-log" class="tab active">
+      <h2>Log a Workout</h2>
+      <form id="workout-form">
+        <div class="form-row">
+          <label>Date
+            <input type="date" id="workout-date" required />
+          </label>
+          <label>Exercise Name
+            <input type="text" id="exercise-name" placeholder="e.g. Bench Press" required />
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Sets
+            <input type="number" id="sets" min="1" value="3" required />
+          </label>
+          <label>Reps
+            <input type="number" id="reps" min="1" value="10" required />
+          </label>
+          <label>Weight (kg)
+            <input type="number" id="weight" min="0" step="0.5" value="0" required />
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Category
+            <select id="category">
+              <option value="chest">Chest</option>
+              <option value="back">Back</option>
+              <option value="legs">Legs</option>
+              <option value="shoulders">Shoulders</option>
+              <option value="arms">Arms</option>
+              <option value="core">Core</option>
+              <option value="cardio">Cardio</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <label>Notes
+            <input type="text" id="notes" placeholder="Optional notes" />
+          </label>
+        </div>
+        <button type="submit" class="btn-primary">Add Exercise</button>
+      </form>
+
+      <div id="session-exercises">
+        <h3>Today's Session <span id="session-count" class="badge">0</span></h3>
+        <div id="session-list"></div>
+        <button id="save-workout" class="btn-success" style="display:none">Save Workout</button>
+      </div>
+    </section>
+
+    <!-- History Tab -->
+    <section id="tab-history" class="tab">
+      <h2>Workout History</h2>
+      <div class="filter-row">
+        <input type="text" id="search-exercise" placeholder="Search exercise..." />
+        <select id="filter-category">
+          <option value="">All categories</option>
+          <option value="chest">Chest</option>
+          <option value="back">Back</option>
+          <option value="legs">Legs</option>
+          <option value="shoulders">Shoulders</option>
+          <option value="arms">Arms</option>
+          <option value="core">Core</option>
+          <option value="cardio">Cardio</option>
+          <option value="other">Other</option>
+        </select>
+        <button id="clear-all" class="btn-danger">Clear All Data</button>
+      </div>
+      <div id="history-list"></div>
+    </section>
+
+    <!-- Progress Tab -->
+    <section id="tab-progress" class="tab">
+      <h2>Progress Charts</h2>
+      <div class="chart-controls">
+        <label>Exercise
+          <select id="chart-exercise"></select>
+        </label>
+        <label>Metric
+          <select id="chart-metric">
+            <option value="volume">Volume (sets × reps × weight)</option>
+            <option value="weight">Max Weight</option>
+            <option value="reps">Total Reps</option>
+          </select>
+        </label>
+      </div>
+      <div class="chart-container">
+        <canvas id="progress-chart"></canvas>
+      </div>
+      <div class="stats-grid" id="stats-grid"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
